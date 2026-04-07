@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SocialPilot Lite - Orchestration Hub</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600;1,6..72,800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#534342",
+                    "inverse-surface": "#2f312f",
+                    "on-primary-fixed-variant": "#723525",
+                    "on-tertiary-fixed-variant": "#4e4541",
+                    "on-secondary-fixed-variant": "#584324",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#8f4c3a",
+                    "outline-variant": "#d8c1c0",
+                    "secondary-container": "#fbdbb0",
+                    "on-primary-fixed": "#3a0b02",
+                    "on-background": "#1a1c1a",
+                    "surface-variant": "#e3e2e0",
+                    "on-secondary-fixed": "#281801",
+                    "primary-fixed": "#ffdbd2",
+                    "primary-container": "#f8a28c",
+                    "error-container": "#ffdad6",
+                    "surface": "#faf9f6",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#675c58",
+                    "on-tertiary-container": "#504642",
+                    "surface-dim": "#dbdad7",
+                    "inverse-primary": "#ffb4a2",
+                    "on-primary-container": "#743626",
+                    "tertiary-fixed-dim": "#d2c4be",
+                    "background": "#faf9f6",
+                    "outline": "#857371",
+                    "surface-container-highest": "#e3e2e0",
+                    "surface-container": "#efeeeb",
+                    "secondary-fixed": "#feddb3",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#faf9f6",
+                    "inverse-on-surface": "#f2f1ee",
+                    "primary-fixed-dim": "#ffb4a2",
+                    "surface-container-low": "#f4f3f1",
+                    "on-surface": "#1a1c1a",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#eedfda",
+                    "secondary-fixed-dim": "#e1c299",
+                    "secondary": "#725a39",
+                    "primary": "#8f4c3a",
+                    "surface-container-high": "#e9e8e5",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#765f3d",
+                    "tertiary-container": "#c2b5af",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#211a17"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Newsreader", "serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .editorial-shadow {
+        box-shadow: 0 20px 40px rgba(143, 76, 58, 0.06);
+      }
+      .sparkline-gradient {
+        background: linear-gradient(90deg, transparent, rgba(248, 162, 140, 0.2), transparent);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#faf9f6]/70 dark:bg-[#1a1c1a]/70 backdrop-blur-lg shadow-[0_4px_30px_rgba(143,76,58,0.04)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden flex items-center justify-center">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a stylish woman with a minimalist aesthetic, soft natural lighting, editorial photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZvmrvCUxYESlZS15XSXt51MTVGWJ94PyvY4pzFIuASU_Jd06VKBY5y3IYAokVfb7fMaaEwK0AT_a-bGe0XuH0uGc7q-kgGcy66yewdvoVQYpo4FXHHBjhTZNRJjNBhk-9rUmGYn1tqdQ541tcSmYeMK9HBTL-HM45-fh0VOZtZvgYMm4tdPQBHQfdzgDUr5Jupv22f74ZF5Y_beEWxqOJzEmDrGAOL-5DFBhtXiWb85HlOmvKEOLVdJ6MPNte6NJXlPikWS1kIis8"/>
+</div>
+<h1 class="text-xl font-serif italic text-[#8f4c3a] dark:text-[#f8a28c] Newsreader">SocialPilot</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-[#8f4c3a] dark:text-[#f8a28c] hover:bg-[#f8a28c]/10 transition-colors">
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-md mx-auto">
+<!-- Hero Greeting -->
+<section class="mb-10">
+<h2 class="text-4xl font-headline italic tracking-tight text-primary mb-1">Bonjour, Curator</h2>
+<p class="text-on-surface-variant font-light tracking-wide text-sm uppercase">Orchestration Hub</p>
+</section>
+<!-- Stats Section (Bento Style) -->
+<section class="grid grid-cols-2 gap-4 mb-10">
+<div class="glass-card rounded-lg p-5 editorial-shadow flex flex-col justify-between border border-white/40">
+<div>
+<span class="text-[10px] uppercase tracking-widest font-semibold text-primary/60">Daily Reach</span>
+<div class="text-3xl font-headline italic text-primary mt-1">12.4k</div>
+</div>
+<div class="h-8 w-full mt-4 relative overflow-hidden rounded-full sparkline-gradient flex items-end">
+<div class="w-full h-[2px] bg-primary-container absolute bottom-1"></div>
+</div>
+</div>
+<div class="glass-card rounded-lg p-5 editorial-shadow flex flex-col justify-between border border-white/40">
+<div>
+<span class="text-[10px] uppercase tracking-widest font-semibold text-primary/60">Growth</span>
+<div class="text-3xl font-headline italic text-[#725a39] mt-1">+18.2%</div>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-secondary font-medium mt-4">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                    THREADS PERFORMANCE
+                </div>
+</div>
+</section>
+<!-- Pending Inspiration Section -->
+<section class="mb-10">
+<div class="flex justify-between items-end mb-6">
+<h3 class="text-2xl font-headline italic text-primary">Pending Inspiration</h3>
+<button class="text-[10px] font-bold uppercase tracking-widest text-primary border-b border-primary-container/30 pb-1">Approve All</button>
+</div>
+<div class="space-y-6">
+<!-- Draft Card 1 -->
+<div class="glass-card rounded-lg overflow-hidden editorial-shadow border border-white/40">
+<div class="h-48 w-full bg-surface-container-high relative">
+<img alt="Draft Image" class="w-full h-full object-cover" data-alt="aesthetic fashion photography with soft pink fabric flowing in the wind, warm golden hour light, minimalist composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9g4qoLkLyA14vDyV8dKQILpxDUIQdOsDQzBa_XS9Ix8JkQD4ofbUZaHVMwWh1hw-lWUqfXlR5lM08-X5U3Uu9h5Lh6U1--7eN0aCEByJ-ZuqaE488ZNcjj1spI2oxtt5tkYQBXV7AL90o7wNAyTdSoOkufzewCcr45SDJhRC3iMeRFEvcxWygDAPidNcj19yr7EzUzVYx7LuLlH2mpffx99Ys5iVx6IuwXtmQDuDLxFxy-Bxg8Lf4IBSGTBGiphe0Fk4Qw8ewz4te"/>
+<div class="absolute top-4 left-4 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-tighter text-primary">AI Draft</div>
+</div>
+<div class="p-6">
+<p class="text-sm text-on-surface leading-relaxed mb-6 font-light italic">"Texture and tone define the season. Exploring the intersection of minimalist form and organic movement in today's atelier session."</p>
+<div class="flex gap-3">
+<button class="flex-1 py-3 rounded-full bg-gradient-to-br from-primary to-primary-container text-white text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-primary/20 transform active:scale-95 transition-transform">Approve</button>
+<button class="flex-1 py-3 rounded-full border border-outline-variant/30 text-on-surface-variant text-[10px] font-bold uppercase tracking-widest hover:bg-surface-container transition-colors">Edit</button>
+</div>
+</div>
+</div>
+<!-- Draft Card 2 -->
+<div class="glass-card rounded-lg overflow-hidden editorial-shadow border border-white/40">
+<div class="h-48 w-full bg-surface-container-high relative">
+<img alt="Draft Image" class="w-full h-full object-cover" data-alt="interior design of a modern boutique store with arched doorways, limestone textures, and soft ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDA5hm4nnrvu-1i8SOu7OMmBi517yK0ceOELOjNzg3N9EBa2PTifCweAbLO-_bPoZPFcff24k_uP5gbvEXru67c4h9O5JqF4DL4Q0XSgLwPHwQn9BibGYCFRe8m1G8PB86E9SJF7oRwZMy2vnpNe9xWstnAD5_nFw4s6Qvh9-o1prqwQhJSsxztAAyhGh5f11C-V9fbxS0Qu363UNuqwy6Smrf3SnHgg8LPApXjHcbl6cMjU4UTpNZwGZFKXocFrG44FpuQga8cdKR"/>
+<div class="absolute top-4 left-4 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-tighter text-primary">AI Draft</div>
+</div>
+<div class="p-6">
+<p class="text-sm text-on-surface leading-relaxed mb-6 font-light italic">"Architecture is a silent language. How we inhabit spaces reflects the curation of our inner worlds."</p>
+<div class="flex gap-3">
+<button class="flex-1 py-3 rounded-full bg-gradient-to-br from-primary to-primary-container text-white text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-primary/20 transform active:scale-95 transition-transform">Approve</button>
+<button class="flex-1 py-3 rounded-full border border-outline-variant/30 text-on-surface-variant text-[10px] font-bold uppercase tracking-widest hover:bg-surface-container transition-colors">Edit</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Platform Status -->
+<section class="mb-10">
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-primary/60 mb-4">Platform Status</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-5 bg-surface-container-low rounded-lg border-l-4 border-primary/20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-on-surface flex items-center justify-center text-white">
+<span class="text-lg font-bold">𝕏</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider text-on-surface">Twitter / X</p>
+<p class="text-[10px] text-on-surface-variant">Active Sync</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-primary/10 text-primary text-[9px] font-bold rounded-full uppercase tracking-widest">Connected</span>
+</div>
+<div class="flex items-center justify-between p-5 bg-surface-container-low rounded-lg border-l-4 border-error/20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#9B4DFF] to-[#FF4D94] flex items-center justify-center text-white">
+<span class="material-symbols-outlined">alternate_email</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider text-on-surface">Threads</p>
+<p class="text-[10px] text-on-surface-variant">Auth Expired</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-error/10 text-error text-[9px] font-bold rounded-full uppercase tracking-widest">Action Required</span>
+</div>
+</div>
+</section>
+<!-- Interactive Buttons (Floating or Bottom Stack) -->
+<section class="flex flex-col gap-3 mb-10">
+<button class="w-full py-4 rounded-full bg-surface-container-highest flex items-center justify-center gap-3 transform active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-primary text-xl">settings_voice</span>
+<span class="text-[11px] font-bold uppercase tracking-[0.15em] text-on-surface">Edit Voice Profile</span>
+</button>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-4 rounded-full border border-primary/20 flex items-center justify-center gap-2 transform active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-primary text-lg">psychology</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">New Context</span>
+</button>
+<button class="py-4 rounded-full bg-primary text-white flex items-center justify-center gap-2 transform active:scale-[0.98] transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-lg">auto_fix_high</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Generate</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#faf9f6]/80 dark:bg-[#1a1c1a]/80 backdrop-blur-2xl shadow-[0_-10px_40px_rgba(143,76,58,0.08)] rounded-t-[2.5rem] no-border tonal-shift">
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#8f4c3a] to-[#f8a28c] text-white rounded-full px-5 py-2 Active: scale-110 duration-300" href="#">
+<span class="material-symbols-outlined text-2xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-medium Inter">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#8f4c3a]/50 dark:text-white/40 px-5 py-2 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined text-2xl">add_circle</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-medium Inter">Post</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#8f4c3a]/50 dark:text-white/40 px-5 py-2 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined text-2xl">trending_up</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-medium Inter">Trends</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#8f4c3a]/50 dark:text-white/40 px-5 py-2 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="font-sans uppercase tracking-[0.05em] text-[10px] font-medium Inter">Profile</span>
+</a>
+</nav>
+<!-- Hidden Navigation Drawer (Structure Only as requested in Shell/Mandate) -->
+<aside class="fixed inset-y-0 left-0 w-[280px] bg-[#faf9f6] z-[60] shadow-2xl shadow-[#8f4c3a]/10 transform -translate-x-full transition-transform duration-500 ease-in-out flex flex-col p-8 gap-6 rounded-r-[3rem]" id="drawer">
+<div class="flex flex-col gap-1 mb-6">
+<h4 class="font-serif text-2xl text-[#8f4c3a]">Digital Curator</h4>
+<p class="font-sans text-xs text-[#8f4c3a]/70 uppercase tracking-widest">Atelier Member</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 text-[#8f4c3a]/70 hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-sans text-sm font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#8f4c3a]/70 hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-sans text-sm font-medium">Drafts</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#8f4c3a]/70 hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-sans text-sm font-medium">Schedules</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#8f4c3a]/70 hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-sans text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#8f4c3a]/70 hover:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-sans text-sm font-medium">Help</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-[#f4a29e]/10 pt-6">
+<p class="text-[10px] text-[#8f4c3a]/40 tracking-widest font-mono">v1.0.2</p>
+</div>
+</aside>
+</body></html>

@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --bg-gradient-start: #FDDEC8;
+  --bg-gradient-mid: #F5C6D0;
+  --bg-gradient-end: #E8D5F0;
+  --bg-white-card: #FFFFFF;
+  --bg-dark: #0F0F0F;
+
+  --primary: #FF6B8A;
+  --primary-accent: #FF8E53;
+  --accent-pink-light: #FFD6E0;
+
+  --text-primary: #0F0F0F;
+  --text-secondary: #6B6B6B;
+  --text-muted: #A0A0A0;
+  
+  --border: rgba(0, 0, 0, 0.08);
+  --border-light: rgba(255, 255, 255, 0.6);
+
+  --status-pending: #F59E0B;
+  --status-approved: #10B981;
+  --status-posted: #6366F1;
+  --status-failed: #EF4444;
+  --status-queued: #3B82F6;
+
+  --platform-twitter: #000000;
+  --platform-threads: #1C1C1C;
+
+  /* Typed tokens */
+  --background: var(--bg-white-card);
+  --foreground: var(--text-primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-accent: var(--primary-accent);
+  
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 45%, var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #FF6B8A, #FF8E53);
+  color: white;
+  border-radius: 9999px;
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(255, 107, 138, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 138, 0.45);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}

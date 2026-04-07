@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Curator | Digital Social Orchestration</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#f36281",
+                    "inverse-primary": "#fd6988",
+                    "on-secondary": "#fff0ea",
+                    "surface-bright": "#fff4ef",
+                    "secondary-container": "#ffc5aa",
+                    "primary": "#a9294b",
+                    "tertiary-fixed-dim": "#ecbdc7",
+                    "surface-container": "#ffe3cf",
+                    "error-container": "#fb5151",
+                    "error": "#b31b25",
+                    "inverse-surface": "#190b02",
+                    "tertiary-container": "#fbcbd5",
+                    "on-primary-fixed": "#000000",
+                    "secondary-fixed": "#ffc5aa",
+                    "on-error-container": "#570008",
+                    "primary-dim": "#991c40",
+                    "on-error": "#ffefee",
+                    "inverse-on-surface": "#b39884",
+                    "surface-dim": "#f5cdaf",
+                    "on-secondary-fixed": "#5c2200",
+                    "on-tertiary-container": "#63414a",
+                    "on-background": "#3d2b1c",
+                    "error-dim": "#9f0519",
+                    "on-surface-variant": "#6d5746",
+                    "on-primary-container": "#4d0019",
+                    "tertiary": "#76525a",
+                    "on-secondary-container": "#7b3000",
+                    "secondary": "#994108",
+                    "primary-container": "#ff728f",
+                    "surface-container-highest": "#fcd6b9",
+                    "on-primary-fixed-variant": "#5f0021",
+                    "surface-tint": "#a9294b",
+                    "on-surface": "#3d2b1c",
+                    "surface-container-low": "#ffede2",
+                    "tertiary-fixed": "#fbcbd5",
+                    "secondary-dim": "#883600",
+                    "surface-container-high": "#ffdcc2",
+                    "tertiary-dim": "#68464f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffeff0",
+                    "surface-variant": "#fcd6b9",
+                    "on-tertiary-fixed": "#4e2f37",
+                    "primary-fixed": "#ff728f",
+                    "background": "#fff4ef",
+                    "secondary-fixed-dim": "#ffb28d",
+                    "on-secondary-fixed-variant": "#8a3700",
+                    "surface": "#fff4ef",
+                    "on-tertiary": "#ffeff1",
+                    "outline": "#8a7260",
+                    "outline-variant": "#c4a894",
+                    "on-tertiary-fixed-variant": "#6e4b53"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Epilogue"],
+                    "body": ["Inter"],
+                    "label": ["Inter"],
+                    "display": ["Playfair Display"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background: linear-gradient(135deg, #FDDEC8 0%, #F5C6D0 50%, #E8D5F0 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-background selection:bg-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-sm">
+<nav class="flex justify-between items-center px-8 h-20 max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#FF6B8A]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-xl font-bold text-zinc-900 font-headline tracking-tight">The Curator</span>
+</div>
+<div class="hidden md:flex items-center gap-8 bg-white/40 px-6 py-2 rounded-full border border-white/20">
+<a class="text-[#FF6B8A] font-semibold border-b-2 border-[#FF6B8A] pb-1 font-headline text-sm" href="#">Philosophy</a>
+<a class="text-zinc-600 hover:text-zinc-900 transition-all duration-300 font-headline text-sm" href="#">Features</a>
+<a class="text-zinc-600 hover:text-zinc-900 transition-all duration-300 font-headline text-sm" href="#">Pricing</a>
+<a class="text-zinc-600 hover:text-zinc-900 transition-all duration-300 font-headline text-sm" href="#">Privacy</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 bg-inverse-surface text-surface-container-lowest rounded-full font-semibold text-sm hover:scale-95 active:scale-90 transition-all duration-300">
+                    Join Now
+                </button>
+</div>
+</nav>
+</header>
+<main class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<div class="lg:col-span-7 space-y-8">
+<div class="space-y-2">
+<h2 class="text-2xl md:text-3xl font-bold font-headline text-primary tracking-tight">
+                        Smart Platform for
+                    </h2>
+<h1 class="text-6xl md:text-8xl font-display italic font-bold text-on-background leading-[1.1]">
+                        Social Media Growth
+                    </h1>
+</div>
+<p class="text-xl text-on-surface-variant max-w-xl leading-relaxed">
+                    Transform your digital presence from noise to symphony. We treat every post as an editorial masterpiece, crafted for high-end engagement and luminous results.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="px-8 py-4 bg-gradient-to-r from-[#FF6B8A] to-[#FF8E53] text-white rounded-full font-bold text-lg shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+                        Start Curating
+                    </button>
+<button class="px-8 py-4 bg-white/40 backdrop-blur-md border border-white/30 text-on-surface rounded-full font-bold text-lg hover:bg-white/60 transition-all">
+                        View Showcases
+                    </button>
+</div>
+<!-- Vertical Feature List -->
+<div class="pt-12 space-y-6 max-w-md">
+<div class="flex items-start gap-4 pb-6 border-b border-outline-variant/15">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">auto_graph</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Predictive Analytics</h4>
+<p class="text-sm text-on-surface-variant">Sophisticated forecasting for your next viral moment.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 pb-6 border-b border-outline-variant/15">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Zen Scheduling</h4>
+<p class="text-sm text-on-surface-variant">Automate your presence without losing your soul.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Visual Harmony</h4>
+<p class="text-sm text-on-surface-variant">Grid orchestration tools for a perfect aesthetic.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Glassmorphism Profile Card & Bento Element -->
+<div class="lg:col-span-5 relative">
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-[#FF6B8A]/10 rounded-full blur-[80px]"></div>
+<div class="absolute -bottom-12 -right-12 w-64 h-64 bg-[#E8D5F0]/30 rounded-full blur-[80px]"></div>
+<!-- Main Featured Card -->
+<div class="glass-panel p-8 rounded-3xl border border-white/40 shadow-2xl relative z-10">
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-6">
+<div class="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-primary to-secondary">
+<img alt="Profile Avatar" class="w-full h-full rounded-full object-cover border-4 border-white" data-alt="Close up portrait of a smiling elegant woman with warm sunlight glowing on her face, professional headshot style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt_yUrEvb9Pz8LN0weeu5_5mNG9VCqHdn9DnRjfW3eVz2Os-7hrAQlYWqFR9M6xPltC4zbTxpZKrws7yhvukLgRk4btGa_zAjJC8cqxOBDbfn1MzR9KflnLyUwXBMeXA0znHNG-YKwMLZLbhYZeVwGsqzoYO4LSpx_YZaifFaEQNNtugJNon6bzCCckmZ-xkKVsxma8jx0iplYNa2GrNqgjGGbszA9kxWRuwSisnc0va7GQlyKv2e9Y_Mr6pzWEPLTsV5MQpCvWc0B"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-white p-1 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<h3 class="text-2xl font-bold text-on-surface mb-1">@elyse_curates</h3>
+<p class="text-on-surface-variant font-medium mb-6">Digital Curator &amp; Visionary</p>
+<div class="flex gap-6 mb-8">
+<div class="flex flex-col">
+<span class="text-lg font-bold text-on-surface">12.4k</span>
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Reach</span>
+</div>
+<div class="w-px h-10 bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="text-lg font-bold text-on-surface">4.8%</span>
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Growth</span>
+</div>
+<div class="w-px h-10 bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="text-lg font-bold text-on-surface">28</span>
+<span class="text-xs uppercase tracking-widest text-on-surface-variant">Posts</span>
+</div>
+</div>
+<div class="flex gap-4 mb-8">
+<button class="p-3 bg-primary-container/20 text-primary rounded-full hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<button class="p-3 bg-secondary-container/20 text-secondary rounded-full hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<button class="p-3 bg-tertiary-container/20 text-tertiary rounded-full hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<div class="flex flex-wrap justify-center gap-2">
+<span class="px-4 py-2 bg-inverse-surface text-surface-container-lowest rounded-full text-sm font-semibold">Analyze Trend</span>
+<span class="px-4 py-2 bg-inverse-surface text-surface-container-lowest rounded-full text-sm font-semibold">Post Now</span>
+</div>
+</div>
+</div>
+<!-- Smaller floating element -->
+<div class="absolute -bottom-6 -right-6 md:-right-12 glass-panel p-4 rounded-2xl border border-white/40 shadow-xl z-20 max-w-[200px]">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+<span class="text-xs font-bold text-on-surface uppercase tracking-tight">Real-time Pulse</span>
+</div>
+<div class="h-16 w-full bg-primary-container/10 rounded-lg flex items-end justify-between px-2 pb-2">
+<div class="w-2 h-4 bg-primary/40 rounded-full"></div>
+<div class="w-2 h-8 bg-primary/40 rounded-full"></div>
+<div class="w-2 h-6 bg-primary/40 rounded-full"></div>
+<div class="w-2 h-10 bg-primary/80 rounded-full"></div>
+<div class="w-2 h-5 bg-primary/40 rounded-full"></div>
+<div class="w-2 h-9 bg-primary/60 rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Preview -->
+<section class="mt-32 space-y-12">
+<div class="text-center space-y-4">
+<h2 class="text-4xl font-display italic font-bold">Refined Tools for the Modern Creative</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Our dashboard isn't just about numbers; it's about the feeling of your brand in the digital wild.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-6 h-auto md:h-[600px]">
+<div class="md:col-span-2 lg:col-span-3 bg-white/40 rounded-3xl p-8 flex flex-col justify-between border border-white/20">
+<div class="space-y-4">
+<span class="px-3 py-1 bg-white text-primary text-xs font-bold rounded-full">NEW FEATURE</span>
+<h3 class="text-3xl font-headline font-bold">Luminous Feed Orchestrator</h3>
+<p class="text-on-surface-variant">Visualize your entire month's aesthetic before hitting send. Perfect symmetry, every time.</p>
+</div>
+<div class="mt-8 rounded-2xl overflow-hidden aspect-video bg-surface-container-low shadow-inner">
+<img alt="Dashboard Preview" class="w-full h-full object-cover" data-alt="Clean minimalist software dashboard interface showing social media grid layout with aesthetic travel photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY8Iep7kvYejaEK20vQQlwxKn5w0Fe9aGS8sc6lUt_MaenCNU1YmG8hL3x0UP2m5_6zDvRwenV5guJEZpJ5rxwwJ_tc3yPp27kQHrMBe3BCCHM5J_x9d1wbR9Jf8txGZccET9RRU-Ap3AtXUKkU_ZZdWwn2KBQSiT6E2K5PBj_3TKHaeL054eZXu-3Zp3rv5E0VrZRHq6J0JaiHcsuHAr9OL-tdL6gH30bukuo2iWQKgdLu3qkKQUL9tSTSCybFdN064jcjSYLT5ZX"/>
+</div>
+</div>
+<div class="md:col-span-2 lg:col-span-3 glass-panel rounded-3xl p-8 border border-white/20">
+<div class="h-full flex flex-col">
+<div class="mb-8">
+<h3 class="text-2xl font-headline font-bold mb-2">The Editorial Pulse</h3>
+<p class="text-on-surface-variant text-sm">Deep insights into how your content resonates with the human touch.</p>
+</div>
+<div class="flex-grow grid grid-cols-2 gap-4">
+<div class="bg-white/50 rounded-2xl p-4 flex flex-col justify-center items-center text-center">
+<span class="text-4xl font-display italic text-primary">98%</span>
+<span class="text-xs font-bold text-on-surface-variant uppercase mt-1">Sentiment</span>
+</div>
+<div class="bg-white/50 rounded-2xl p-4 flex flex-col justify-center items-center text-center">
+<span class="text-4xl font-display italic text-secondary">2.4m</span>
+<span class="text-xs font-bold text-on-surface-variant uppercase mt-1">Impressions</span>
+</div>
+<div class="col-span-2 bg-inverse-surface text-surface-container-lowest rounded-2xl p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs font-bold uppercase opacity-60">Next Best Time</span>
+<span class="text-xl font-headline font-bold">Today, 7:45 PM</span>
+</div>
+<span class="material-symbols-outlined text-3xl">auto_awesome</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-transparent">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 gap-6 max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="font-['Playfair_Display'] italic text-2xl font-bold text-on-background">The Curator</span>
+</div>
+<div class="flex gap-8">
+<a class="font-['Epilogue'] text-sm tracking-wide text-zinc-500 hover:text-[#FF6B8A] transition-colors" href="#">Philosophy</a>
+<a class="font-['Epilogue'] text-sm tracking-wide text-zinc-500 hover:text-[#FF6B8A] transition-colors" href="#">Features</a>
+<a class="font-['Epilogue'] text-sm tracking-wide text-zinc-500 hover:text-[#FF6B8A] transition-colors" href="#">Pricing</a>
+<a class="font-['Epilogue'] text-sm tracking-wide text-zinc-500 hover:text-[#FF6B8A] transition-colors" href="#">Privacy</a>
+</div>
+<p class="font-['Epilogue'] text-sm tracking-wide text-zinc-500 text-center md:text-right">
+                © 2024 The Digital Curator. Crafted for Luminous Sophistication.
+            </p>
+</div>
+</footer>
+</body></html>

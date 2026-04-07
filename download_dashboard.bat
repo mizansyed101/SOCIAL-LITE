@@ -1,0 +1,1 @@
+curl -L "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzUxOTg2Mjk0ZjhkZjQ3N2ZhMjdjZDE2MTQ4NjAwNzViEgsSBxCflKCxzQUYAZIBJAoKcHJvamVjdF9pZBIWQhQxNjA2NzIzODgyOTA2NTUyOTEwNQ&filename=&opi=96797242" -o .stitch/designs/dashboard.html

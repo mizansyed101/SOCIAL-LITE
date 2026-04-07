@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: 'Inter', sans-serif;
+      background: #faf9f6;
+      color: #1a1c1a;
+    }
+    .header {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: #8f4c3a;
+      margin-bottom: 20px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #8f4c3a;
+      color: white;
+      border: none;
+      border-radius: 99px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      opacity: 0.9;
+      transform: scale(0.98);
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #725a39;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">SocialPilot Curator</div>
+  <p style="font-size: 13px; margin-bottom: 20px; line-height: 1.5;">Found something inspiring? Send it to your Orchestration Hub.</p>
+  <button id="captureBtn" class="btn">Capture Inspiration</button>
+  <div id="status" class="status">Saved to Hub!</div>
+
+  <script>
+    document.getElementById('captureBtn').addEventListener('click', async () => {
+      const status = document.getElementById('status');
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      
+      // 1. Get data from content script
+      chrome.tabs.sendMessage(tab.id, { action: "captureInspiration" }, (response) => {
+        if (response) {
+          // 2. Send to background for API sync
+          chrome.runtime.sendMessage({ 
+            action: "saveInspiration", 
+            data: response 
+          }, (syncResult) => {
+            if (syncResult && syncResult.success) {
+              status.textContent = "Saved to Hub!";
+              status.style.display = 'block';
+              setTimeout(() => status.style.display = 'none', 2000);
+            } else {
+              status.textContent = "Sync failed...";
+              status.style.display = 'block';
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
